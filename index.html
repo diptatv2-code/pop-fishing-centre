@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pop Fishing Centre – Fresh Fish in Khagrachari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0a2342;
+      --blue-mid: #1a4a7c;
+      --blue-light: #2e7db5;
+      --aqua: #0bb5c8;
+      --aqua-soft: #d6f5f9;
+      --sand: #f5f0e8;
+      --text: #1a1a1a;
+      --muted: #5a6672;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(10,35,66,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,35,66,0.95);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-brand .fish-icon { font-size: 1.7rem; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--aqua); }
+    .nav-cta {
+      background: var(--aqua);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--blue-light); color: var(--white) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-mid) 55%, #1a6b8a 100%);
+      display: flex; align-items: center;
+      padding: 80px 5vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%23ffffff' d='M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E") no-repeat bottom / cover;
+    }
+    .hero-content { max-width: 640px; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.20);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--aqua); }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--aqua);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #09a0b2; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.45);
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--aqua); background: rgba(11,181,200,0.10); }
+
+    /* floating fish decoration */
+    .hero-fish {
+      position: absolute;
+      right: 5vw; top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(8rem, 20vw, 18rem);
+      opacity: 0.07;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ─── STATS STRIP ─── */
+    .stats {
+      background: var(--white);
+      padding: 40px 5vw;
+      display: flex; justify-content: center; gap: 0;
+      border-bottom: 1px solid #e8edf2;
+    }
+    .stat {
+      flex: 1; max-width: 200px;
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid #e8edf2;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 80px 5vw; }
+    .section-tag {
+      font-size: 0.78rem;
+      color: var(--aqua);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ─── FISH SHOP ─── */
+    .shop { background: var(--sand); }
+    .fish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .fish-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .fish-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,35,66,0.14); }
+    .fish-card-img {
+      width: 100%; height: 170px;
+      background: linear-gradient(135deg, var(--aqua-soft), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+    }
+    .fish-card-body { padding: 20px; }
+    .fish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+    .fish-local {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .fish-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .fish-footer { display: flex; align-items: center; justify-content: space-between; }
+    .fish-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-mid);
+    }
+    .fish-price span { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .badge-fresh {
+      background: var(--aqua-soft);
+      color: var(--aqua);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── WHY US ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .why-card {
+      padding: 28px;
+      border: 1.5px solid #e2eaf2;
+      border-radius: var(--radius);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .why-card:hover { border-color: var(--aqua); box-shadow: 0 4px 20px rgba(11,181,200,0.10); }
+    .why-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .why-title { font-weight: 700; font-size: 1rem; color: var(--blue-deep); margin-bottom: 8px; }
+    .why-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── LOCATION / MAP ─── */
+    .location { background: var(--blue-deep); }
+    .location .section-title { color: var(--white); }
+    .location .section-sub { color: rgba(255,255,255,0.65); }
+    .location .section-tag { color: var(--aqua); }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .loc-info-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+    .loc-info-item {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .loc-info-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(11,181,200,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .loc-info-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.06em; }
+    .loc-info-value { font-size: 0.95rem; color: var(--white); margin-top: 2px; line-height: 1.5; }
+    .map-box {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #1a3a5c;
+      height: 340px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .map-placeholder {
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+    }
+    .map-placeholder .big-pin { font-size: 4rem; display: block; margin-bottom: 12px; }
+    .map-placeholder p { font-size: 1rem; font-weight: 600; color: var(--white); }
+    .map-placeholder span { font-size: 0.85rem; }
+
+    /* ─── CONTACT ─── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); }
+    .form-input {
+      padding: 12px 16px;
+      border: 1.5px solid #d0dce8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      color: var(--text);
+    }
+    .form-input:focus { border-color: var(--aqua); }
+    textarea.form-input { resize: vertical; min-height: 130px; }
+    .form-submit {
+      background: var(--blue-mid);
+      color: var(--white);
+      border: none;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .form-submit:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .contact-info { padding: 36px; background: var(--sand); border-radius: var(--radius); }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--blue-deep); margin-bottom: 24px;
+    }
+    .contact-detail { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+    .contact-detail-icon { font-size: 1.3rem; margin-top: 2px; }
+    .contact-detail-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-detail-val { font-size: 0.95rem; color: var(--blue-deep); font-weight: 500; margin-top: 2px; }
+    .open-hours { margin-top: 28px; }
+    .open-hours h4 { font-weight: 600; color: var(--blue-deep); margin-bottom: 12px; font-size: 0.95rem; }
+    .hour-row { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 7px 0; border-bottom: 1px solid #e0e8f0; color: var(--muted); }
+    .hour-row:last-child { border-bottom: none; }
+    .hour-row .day { color: var(--text); font-weight: 500; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 36px 5vw;
+      font-size: 0.88rem;
+    }
+    footer .foot-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    footer .foot-tagline { margin-bottom: 20px; }
+    footer .foot-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+    footer .foot-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; }
+    footer .foot-links a:hover { color: var(--aqua); }
+    footer .copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats { flex-wrap: wrap; gap: 0; }
+      .stat { min-width: 50%; border-right: none; border-bottom: 1px solid #e8edf2; padding: 16px; }
+      .stat:nth-child(odd) { border-right: 1px solid #e8edf2; }
+      .stat:last-child { border-bottom: none; }
+      .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-fish { opacity: 0.05; font-size: 10rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="fish-icon">🐟</span> Pop Fishing Centre
+  </a>
+  <div class="nav-links">
+    <a href="#shop">Our Fish</a>
+    <a href="#why">Why Us</a>
+    <a href="#location">Location</a>
+    <a href="#contact" class="nav-cta">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌊 Khagrachari's Freshest Fish Market</div>
+    <h1>Fresh <span>Fish</span><br>Straight from<br>the River</h1>
+    <p>Pop Fishing Centre brings you the finest, freshest fish from the rivers and hills of Khagrachari — delivered with care, every single day.</p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn-primary">Browse Fish →</a>
+      <a href="#contact" class="btn-outline">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-fish">🐟</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Fish Varieties</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Daily</div>
+    <div class="stat-label">Fresh Catch</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Trusted Quality</div>
+  </div>
+</div>
+
+<!-- FISH SHOP -->
+<section class="shop" id="shop">
+  <div class="section-tag">Our Selection</div>
+  <div class="section-title">Fresh Fish Available Today</div>
+  <div class="section-sub">All fish are sourced fresh daily from local rivers, ponds, and the best suppliers in Khagrachari.</div>
+
+  <div class="fish-grid">
+
+    <div class="fish-card">
+      <div class="fish-card-img">🐟</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Rohu (রুই)</div>
+        <div class="fish-local">Khagrachari River Catch</div>
+        <div class="fish-desc">Premium freshwater rohu, perfect for Bengali curries. Firm white flesh with a mild, clean taste.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳180 <span>/ kg</span></div>
+          <span class="badge-fresh">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card">
+      <div class="fish-card-img">🐠</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Katla (কাতলা)</div>
+        <div class="fish-local">Local Pond Raised</div>
+        <div class="fish-desc">Thick, juicy katla — ideal for rich mustard gravy and festive meals. Loved across all of Bangladesh.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳200 <span>/ kg</span></div>
+          <span class="badge-fresh">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card">
+      <div class="fish-card-img">🐡</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Hilsa (ইলিশ)</div>
+        <div class="fish-local">Seasonal Special</div>
+        <div class="fish-desc">The king of Bangladeshi fish. Available in season — rich, oily, and deeply flavorful. A true delicacy.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳650 <span>/ kg</span></div>
+          <span class="badge-fresh">In Season</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card">
+      <div class="fish-card-img">🦈</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Boal (বোয়াল)</div>
+        <div class="fish-local">Hill River Catch</div>
+        <div class="fish-desc">Large, meaty boal fish sourced from the crystal-clear hill streams near Khagrachari. Excellent for grilling.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳280 <span>/ kg</span></div>
+          <span class="badge-fresh">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card">
+      <div class="fish-card-img">🐬</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Shol (শোল)</div>
+        <div class="fish-local">Local Water Bodies</div>
+        <div class="fish-desc">Snakehead fish, highly prized for its health benefits and delicious taste. Great for patients and kids alike.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳320 <span>/ kg</span></div>
+          <span class="badge-fresh">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card">
+      <div class="fish-card-img">🦐</div>
+      <div class="fish-card-body">
+        <div class="fish-name">Chingri (চিংড়ি)</div>
+        <div class="fish-local">Freshwater Prawns</div>
+        <div class="fish-desc">Plump, fresh-water prawns. Perfect for malaikari, bhuna, or as a rich curry topping. Always in demand.</div>
+        <div class="fish-footer">
+          <div class="fish-price">৳480 <span>/ kg</span></div>
+          <span class="badge-fresh">Fresh Today</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-tag">Why Pop Fishing Centre</div>
+  <div class="section-title">More Than Just a Fish Shop</div>
+  <div class="section-sub">We are rooted in Khagrachari and proud to serve our community with the highest standards every day.</div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌊</div>
+      <div class="why-title">River-Fresh Daily</div>
+      <div class="why-text">Every fish arrives fresh every morning. We never sell day-old fish — freshness is our promise.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏔️</div>
+      <div class="why-title">Local Hill Sources</div>
+      <div class="why-text">We work directly with local fishermen in the rivers and hills of Khagrachari — supporting our own community.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚖️</div>
+      <div class="why-title">Fair & Honest Pricing</div>
+      <div class="why-text">No hidden costs. What you see is what you pay. Transparent pricing and correct weight guaranteed.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🧊</div>
+      <div class="why-title">Proper Cold Storage</div>
+      <div class="why-text">Our fish are kept in hygienic cold conditions to preserve freshness and quality all day long.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛵</div>
+      <div class="why-title">Home Delivery</div>
+      <div class="why-text">Can't come to us? We deliver to your doorstep within Khagrachari. Just call or message us.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <div class="why-title">Trusted for Years</div>
+      <div class="why-text">Pop Fishing Centre has been a trusted name in Khagrachari for the local community — quality you can rely on.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="section-tag">Find Us</div>
+  <div class="section-title">Visit Us in Khagrachari</div>
+  <div class="section-sub">We're centrally located and easy to find. Come visit or call ahead for your order.</div>
+
+  <div class="loc-grid">
+    <ul class="loc-info-list">
+      <li class="loc-info-item">
+        <div class="loc-info-icon">📍</div>
+        <div>
+          <div class="loc-info-label">Address</div>
+          <div class="loc-info-value">Pop Fishing Centre<br>Main Bazar Road, Khagrachari<br>Chittagong Hill Tracts, Bangladesh</div>
+        </div>
+      </li>
+      <li class="loc-info-item">
+        <div class="loc-info-icon">📞</div>
+        <div>
+          <div class="loc-info-label">Phone / WhatsApp</div>
+          <div class="loc-info-value">+880 1XXX-XXXXXX</div>
+        </div>
+      </li>
+      <li class="loc-info-item">
+        <div class="loc-info-icon">🕐</div>
+        <div>
+          <div class="loc-info-label">Opening Hours</div>
+          <div class="loc-info-value">Every Day: 6:00 AM – 8:00 PM<br><small style="color:rgba(255,255,255,0.45)">Best selection early morning</small></div>
+        </div>
+      </li>
+      <li class="loc-info-item">
+        <div class="loc-info-icon">🛵</div>
+        <div>
+          <div class="loc-info-label">Delivery</div>
+          <div class="loc-info-value">Home delivery available<br>within Khagrachari town</div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="map-box">
+      <div class="map-placeholder">
+        <span class="big-pin">📍</span>
+        <p>Pop Fishing Centre</p>
+        <span>Main Bazar Road, Khagrachari</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <div class="section-title">Place an Order or Ask a Question</div>
+  <div class="section-sub">Want a specific fish, bulk order, or home delivery? Reach out and we'll get back to you quickly.</div>
+
+  <div class="contact-grid">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label" for="name">Your Name</label>
+          <input class="form-input" id="name" type="text" placeholder="Rahim Mia" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input class="form-input" id="phone" type="tel" placeholder="+880 1XXX-XXXXXX" required />
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="fish">Fish / Item Required</label>
+        <input class="form-input" id="fish" type="text" placeholder="e.g. 2kg Rohu, 1kg Chingri" />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="message">Message</label>
+        <textarea class="form-input" id="message" placeholder="Delivery address or any special request..."></textarea>
+      </div>
+      <button class="form-submit" type="submit">Send Order Request 🐟</button>
+      <div id="form-success" style="display:none; color:#0bb5c8; font-weight:600; margin-top:8px;">✅ Request sent! We will call you shortly.</div>
+    </form>
+
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-val">+880 1XXX-XXXXXX</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">💬</div>
+        <div>
+          <div class="contact-detail-label">WhatsApp</div>
+          <div class="contact-detail-val">+880 1XXX-XXXXXX</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-val">Main Bazar Road, Khagrachari</div>
+        </div>
+      </div>
+
+      <div class="open-hours">
+        <h4>🕐 Shop Hours</h4>
+        <div class="hour-row"><span class="day">Saturday – Thursday</span> <span>6:00 AM – 8:00 PM</span></div>
+        <div class="hour-row"><span class="day">Friday</span> <span>7:00 AM – 2:00 PM</span></div>
+        <div class="hour-row"><span class="day">Delivery</span> <span>Within Khagrachari</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">🐟 Pop Fishing Centre</div>
+  <div class="foot-tagline">Fresh Fish from Khagrachari's Finest Waters</div>
+  <div class="foot-links">
+    <a href="#shop">Our Fish</a>
+    <a href="#why">Why Us</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Order</a>
+  </div>
+  <div class="copy">© 2025 Pop Fishing Centre, Khagrachari, Bangladesh. All rights reserved.</div>
+</footer>
+
+<script>
+  , 5000);
+    }, 1200);
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id], .stats');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 80;
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target && y >= target.offsetTop && y < target.offsetTop + target.offsetHeight) {
+        link.style.color = 'var(--aqua)';
+      } else {
+        link.style.color = '';
+      }
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const _sb = supabase.createClient(https://api.diptait.com.bd, eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzc0Mjc2MjE5LCJleHAiOjIwODk2MzYyMTl9.jDe7IIw9OB7YVKVaCeAxkoHAWpdcwGvGA3H4cE5mBKs);
+
+  async ;
+
+    const { error } = await _sb.from(pop_fishing_enquiries).insert([payload]);
+
+    if (error) {
+      btn.textContent = Try Again;
+      btn.disabled = false;
+      alert(Something went wrong. Please call us directly!);
+      console.error(error);
+    } else {
+      btn.textContent = Sent!;
+      document.getElementById(form-success).style.display = block;
+      e.target.reset();
+      setTimeout(() => {
+        btn.textContent = Send Order Request 🐟;
+        btn.disabled = false;
+        document.getElementById(form-success).style.display = none;
+      }, 5000);
+    }
+  }
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const _sb = supabase.createClient(https://api.diptait.com.bd, eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzc0Mjc2MjE5LCJleHAiOjIwODk2MzYyMTl9.jDe7IIw9OB7YVKVaCeAxkoHAWpdcwGvGA3H4cE5mBKs);
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector(.form-submit);
+  btn.textContent = Sending…;
+  btn.disabled = true;
+  const payload = {
+    name: document.getElementById(name).value,
+    phone: document.getElementById(phone).value,
+    fish_required: document.getElementById(fish).value,
+    message: document.getElementById(message).value,
+  };
+  const { error } = await _sb.from(pop_fishing_enquiries).insert([payload]);
+  if (error) {
+    btn.textContent = Try Again;
+    btn.disabled = false;
+    alert(Something went wrong. Please call us directly!);
+  } else {
+    btn.textContent = Sent ✅;
+    document.getElementById(form-success).style.display = block;
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = Send Order Request 🐟;
+      btn.disabled = false;
+      document.getElementById(form-success).style.display = none;
+    }, 5000);
+  }
+}
+</script>
+</body>
+</html>
